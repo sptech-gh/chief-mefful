@@ -443,11 +443,17 @@
     background: var(--gold);
     padding: 0.65rem 0;
     overflow: hidden;
+    /* force GPU layer so iOS Safari animates smoothly */
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
   }
   .badge-strip-track {
-    display: inline-flex;
+    display: flex;
+    width: max-content;
     gap: 2.5rem;
     white-space: nowrap;
+    will-change: transform;
+    -webkit-animation: marquee 32s linear infinite;
     animation: marquee 32s linear infinite;
     padding: 0 1.5rem;
   }
@@ -460,7 +466,8 @@
     color: rgba(7,11,20,0.65);
     flex-shrink: 0;
   }
-  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  @-webkit-keyframes marquee { from { -webkit-transform: translateX(0); transform: translateX(0); } to { -webkit-transform: translateX(-50%); transform: translateX(-50%); } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
   /* ══════════════════════════════════════════════
      TWO CALLINGS
@@ -959,6 +966,20 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: rgba(201,168,76,0.38);
+  }
+  /* Cards that have a real logo */
+  .brand-logo-ph.has-logo {
+    border: none;
+    background: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 2px;
+  }
+  .brand-logo-ph.has-logo img {
+    max-height: 38px;
+    width: auto;
+    max-width: 100%;
+    display: block;
+    object-fit: contain;
   }
 
   .brand-cat {
@@ -1802,7 +1823,7 @@
           </div>
         </div>
         <div class="reveal d2">
-          <p class="ministry-body">The Rohi Church is the congregation that Pastor Emmanuel Mefful leads as Founder and Lead Pastor. Its name — Rohi, meaning "My Shepherd" — reflects the heart at the centre of this ministry.</p>
+          <p class="ministry-body">The Rohi Church is the congregation that Pastor Emmanuel Mefful leads as Founder and Lead Pastor. Its name — Rohi, meaning "Shepherd" — reflects the heart at the centre of this ministry.</p>
           <p class="ministry-body-sm">With branches in Tema and Kumasi, The Rohi Church is growing as a community of worshippers, learners, and servants — a church that refuses to be an end in itself, but exists to send its members out as ambassadors of transformation.</p>
           <div class="branch-tags">
             <span class="branch-tag">Tema Branch</span>
@@ -1928,9 +1949,8 @@
     <div class="brands-grid">
 
       <article class="brand-card reveal d1">
-        <div class="brand-logo-ph" title="Replace with HotJobs Africa logo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          <span>Logo Placeholder</span>
+        <div class="brand-logo-ph has-logo">
+          <img src="logo-hotjobs-africa.png" alt="HotJobs Africa" />
         </div>
         <p class="brand-cat">Employment · Career Development</p>
         <h3 class="brand-name">HotJobs Africa</h3>
@@ -1938,9 +1958,8 @@
       </article>
 
       <article class="brand-card reveal d2">
-        <div class="brand-logo-ph" title="Replace with Mint Microfinance logo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          <span>Logo Placeholder</span>
+        <div class="brand-logo-ph has-logo">
+          <img src="logo-the-mint.png" alt="The Mint — Mint Microfinance" />
         </div>
         <p class="brand-cat">Financial Services · SME Finance</p>
         <h3 class="brand-name">Mint Microfinance</h3>
@@ -1958,9 +1977,8 @@
       </article>
 
       <article class="brand-card reveal d1">
-        <div class="brand-logo-ph" title="Replace with The Rohi School logo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          <span>Logo Placeholder</span>
+        <div class="brand-logo-ph has-logo">
+          <img src="logo-rohi-school.png" alt="The Rohi School" />
         </div>
         <p class="brand-cat">Education · Child Development</p>
         <h3 class="brand-name">The Rohi School</h3>
@@ -1968,9 +1986,8 @@
       </article>
 
       <article class="brand-card reveal d2">
-        <div class="brand-logo-ph" title="Replace with DAP Security logo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          <span>Logo Placeholder</span>
+        <div class="brand-logo-ph has-logo">
+          <img src="logo-dap-security.png" alt="DAP Security" />
         </div>
         <p class="brand-cat">Security · Protection Services</p>
         <h3 class="brand-name">DAP Security</h3>
@@ -1989,9 +2006,8 @@
 
       <article class="brand-card brand-card-featured reveal d1">
         <div class="brand-featured-inner">
-          <div class="brand-logo-ph" style="min-width:160px;width:100%;" title="Replace with Hebrew Medical Center logo">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-            <span>Logo Placeholder</span>
+          <div class="brand-logo-ph has-logo" style="min-width:160px;width:100%;">
+            <img src="logo-hebrew-medical.png" alt="Hebrew Medical Centre" />
           </div>
           <div>
             <p class="brand-cat">Healthcare · Community Medicine</p>
