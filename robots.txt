@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chief-mefful.vercel.app/sitemap.xml
