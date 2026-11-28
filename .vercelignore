@@ -1,6 +1,7 @@
 # Raw source media & local editor files excluded from Vercel deployment
 donations/
 .claude/
+*.docx
 hebrew medical center.webp
 mint properties.jpg
 mintys kitchen.jpg
