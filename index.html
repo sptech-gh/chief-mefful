@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chief Emmanuel Mefful — Pastor · Entrepreneur · Aspiring MP, Ashaiman</title>
-  <meta name="description" content="Official website of Chief Emmanuel Mefful — Founder of The Rohi Church &amp; International Ministers Network, CEO of HotJobs Africa, and Aspiring Member of Parliament for Ashaiman Constituency, Ghana." />
+  <meta name="description" content="Official website of Chief Emmanuel Mefful — Lead Pastor of The Rohi Church, CEO of HotJobs Africa, philanthropist &amp; Aspiring MP for Ashaiman, Ghana." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Chief Emmanuel Mefful" />
   <meta name="theme-color" content="#070B14" />
@@ -25,8 +25,8 @@
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@ChiefMefful" />
-  <meta name="twitter:creator" content="@ChiefMefful" />
+  <meta name="twitter:site" content="@pastoremmanuelmefful" />
+  <meta name="twitter:creator" content="@pastoremmanuelmefful" />
   <meta name="twitter:title" content="Chief Emmanuel Mefful — Pastor · Entrepreneur · Politician" />
   <meta name="twitter:description" content="Founder of The Rohi Church &amp; IMN. CEO of HotJobs Africa. Aspiring Member of Parliament for Ashaiman Constituency." />
   <meta name="twitter:image" content="https://chief-mefful.vercel.app/photo_2026-11-27_13-36-02.jpg" />
@@ -51,12 +51,25 @@
         "alternateName": ["Pastor Emmanuel Mefful", "Chief Mefful"],
         "url": "https://chief-mefful.vercel.app/",
         "image": "https://chief-mefful.vercel.app/photo_2026-11-27_13-36-02.jpg",
+        "email": "mailto:info@pastoremmanuelmefful.com",
+        "telephone": "+233204336002",
+        "sameAs": [
+          "https://www.facebook.com/PastorEmmanuelMefful/",
+          "https://www.instagram.com/pastoremmanuelmefful/",
+          "https://www.youtube.com/@pastoremmanuelmefful",
+          "https://x.com/pastoremmanuelmefful",
+          "https://www.linkedin.com/in/pastoremmanuelmefful/",
+          "https://podcasts.apple.com/podcast/emmanuel-mefful-official-podcast/id1492297451"
+        ],
         "jobTitle": ["Founder & Lead Pastor", "Chief Executive Officer", "Aspiring Member of Parliament for Ashaiman Constituency"],
         "description": "Ghanaian pastor, entrepreneur, author, philanthropist, and aspiring Member of Parliament for Ashaiman Constituency.",
         "nationality": { "@type": "Country", "name": "Ghana" },
         "homeLocation": { "@type": "Place", "name": "Ashaiman / Tema, Greater Accra, Ghana" },
         "spouse": { "@type": "Person", "name": "Pastor Mimi Mefful" },
-        "award": "Ghana's 100 Most Influential People — 2024",
+        "award": [
+          "Ghana's 100 Most Influential People — 2024",
+          "Corporate Ghana Hall of Fame — 2025"
+        ],
         "worksFor": [
           { "@type": "Organization", "name": "The Rohi Church", "areaServed": "Tema & Kumasi, Ghana" },
           { "@type": "Organization", "name": "International Ministers Network" },
@@ -97,8 +110,8 @@
   }
   </script>
 
-  <!-- Preload LCP hero image (served from same origin — biggest CLS/LCP win) -->
-  <link rel="preload" as="image" href="photo_2026-11-27_13-36-02.jpg" fetchpriority="high" />
+  <!-- Preload LCP hero image (WebP — 48% smaller than JPEG) -->
+  <link rel="preload" as="image" type="image/webp" href="images/portrait-formal.webp" fetchpriority="high" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -546,14 +559,17 @@
     overflow: hidden;
   }
 
-  .hero-portrait {
+  .hero-picture {
     position: absolute;
     inset: 0;
+    z-index: 0;
+    display: block;
+  }
+  .hero-portrait {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    z-index: 0;
     /* High priority above the fold */
   }
 
@@ -976,11 +992,33 @@
     background: linear-gradient(135deg, #0a1a2e, #1a2a4e);
     border: 1px solid var(--border);
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 0.9rem;
     position: relative;
     overflow: hidden;
     margin-bottom: 1.5rem;
+    padding: 1.5rem;
+  }
+  .ministry-banner-logo {
+    position: relative;
+    z-index: 1;
+    width: clamp(68px, 14vw, 92px);
+    height: clamp(68px, 14vw, 92px);
+    border-radius: 50%;
+    background: #fff;
+    padding: 0.45rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.45), 0 0 0 2px rgba(201,168,76,0.45);
+  }
+  .ministry-banner-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
   }
   .m-cross {
     position: absolute;
@@ -993,9 +1031,9 @@
     font-family: 'Playfair Display', serif;
     font-size: clamp(0.95rem, 2.5vw, 1.3rem);
     font-weight: 700;
-    color: rgba(201,168,76,0.45);
+    color: rgba(245,245,240,0.86);
     text-align: center;
-    padding: 1.5rem;
+    padding: 0 1rem;
     position: relative;
     z-index: 1;
   }
@@ -1209,11 +1247,15 @@
   .brand-logo-ph.has-logo {
     border: none;
     background: #fff;
-    padding: 0.5rem 1rem;
+    padding: 0.45rem 1rem;
     border-radius: 2px;
   }
+  .brand-logo-ph.has-logo.logo-dark {
+    background: #02034A;
+    border: 1px solid rgba(82, 196, 98, 0.25);
+  }
   .brand-logo-ph.has-logo img {
-    max-height: 38px;
+    max-height: 40px;
     width: auto;
     max-width: 100%;
     display: block;
@@ -1260,14 +1302,18 @@
     position: relative;
     overflow: hidden;
     background: var(--bg-card);
-    border: 1px dashed rgba(201,168,76,0.14);
+    border: 1px solid rgba(201,168,76,0.16);
+    padding: 0;
+    width: 100%;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     transition: border-color 0.25s;
+    text-align: left;
   }
-  .g-item:hover { border-color: rgba(201,168,76,0.4); }
+  .g-item:hover, .g-item:focus-visible { border-color: rgba(201,168,76,0.55); }
   .g-item.span-col { grid-column: span 2; }
   .g-item.span-row { grid-row: span 2; }
   .g-item img {
@@ -1275,35 +1321,59 @@
     inset: 0;
     width: 100%; height: 100%;
     object-fit: cover;
-    object-position: top center;
+    object-position: center 20%;
     transition: transform 0.5s ease;
   }
-  .g-item:hover img { transform: scale(1.05); }
+  .g-item:hover img, .g-item:focus-visible img { transform: scale(1.05); }
   .g-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(7,11,20,0.65), transparent 55%);
+    background: linear-gradient(to top, rgba(7,11,20,0.82) 0%, rgba(7,11,20,0.18) 45%, transparent 70%);
     opacity: 0;
     transition: opacity 0.3s;
     z-index: 1;
-  }
-  .g-item:hover .g-overlay { opacity: 1; }
-  .g-placeholder {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    pointer-events: none;
+    align-items: flex-end;
+    padding: 0.85rem;
   }
-  .g-placeholder svg { opacity: 0.18; }
-  .g-placeholder span {
+  .g-caption {
     font-family: 'Inter', sans-serif;
-    font-size: var(--text-xs);
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(201,168,76,0.65);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.35;
+  }
+  .g-item:hover .g-overlay, .g-item:focus-visible .g-overlay { opacity: 1; }
+
+  /* Gallery lightbox native modal */
+  .lightbox-dialog {
+    width: min(94vw, 960px);
+    max-height: 92svh;
+    margin: auto;
+    border: 1px solid var(--border);
+    background: var(--bg-mid);
+    color: var(--white);
+    padding: clamp(0.85rem, 2.5vw, 1.4rem);
+  }
+  .lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+  }
+  .lightbox-caption {
+    font-family: 'Inter', sans-serif;
+    font-size: var(--text-sm);
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .lightbox-img {
+    width: 100%;
+    max-height: 75svh;
+    object-fit: contain;
+    background: #030508;
+    display: block;
   }
 
   /* ══════════════════════════════════════════════
@@ -1542,10 +1612,19 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: rgba(166,181,201,0.72);
-    transition: color 0.25s;
-    cursor: default;
+    transition: color 0.25s, border-color 0.25s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
-  .press-logo:hover { color: var(--gold); }
+  a.press-logo {
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    cursor: pointer;
+  }
+  a.press-logo:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  span.press-logo { cursor: default; }
+  span.press-logo:hover { color: var(--gold); }
 
   /* ══════════════════════════════════════════════
      CONTACT
@@ -1773,11 +1852,10 @@
     .nav-cta-desktop { display: inline-flex; align-items: center; }
 
     /* Hero: portrait on right, text on left */
-    .hero-portrait {
+    .hero-picture {
       width: 55%;
       left: auto;
       right: 0;
-      object-position: top center;
     }
     .hero-overlay {
       background:
@@ -1833,7 +1911,7 @@
   @media (min-width: 1024px) {
     .brands-grid { grid-template-columns: repeat(3, 1fr); }
     .pillars-grid { grid-template-columns: repeat(4, 1fr); }
-    .hero-portrait { width: 58%; }
+    .hero-picture { width: 58%; }
   }
 
   /* ══════════════════════════════════════════════
@@ -1934,14 +2012,17 @@
 
 <!-- ═══ HERO ═════════════════════════════════════════════════ -->
 <section id="hero" aria-label="Hero">
-  <img
-    class="hero-portrait"
-    src="photo_2026-11-27_13-36-02.jpg"
-    alt="Chief Emmanuel Mefful — formal portrait"
-    width="853"
-    height="1280"
-    fetchpriority="high"
-  />
+  <picture class="hero-picture">
+    <source srcset="images/portrait-formal.webp" type="image/webp" />
+    <img
+      class="hero-portrait"
+      src="photo_2026-11-27_13-36-02.jpg"
+      alt="Chief Emmanuel Mefful — formal portrait"
+      width="853"
+      height="1280"
+      fetchpriority="high"
+    />
+  </picture>
   <div class="hero-overlay" aria-hidden="true"></div>
 
   <div class="hero-content">
@@ -2026,14 +2107,17 @@
 
       <div class="about-image-wrap reveal">
         <div class="about-deco-border" aria-hidden="true"></div>
-        <img
-          class="about-photo"
-          src="photo_2026-11-27_13-36-02.jpg"
-          alt="Pastor Emmanuel Mefful, Founder of The Rohi Church and CEO of HotJobs Africa"
-          width="853"
-          height="1280"
-          loading="lazy"
-        />
+        <picture>
+          <source srcset="images/portrait-formal.webp" type="image/webp" />
+          <img
+            class="about-photo"
+            src="photo_2026-11-27_13-36-02.jpg"
+            alt="Pastor Emmanuel Mefful, Founder of The Rohi Church and CEO of HotJobs Africa"
+            width="853"
+            height="1280"
+            loading="lazy"
+          />
+        </picture>
         <div class="about-award" aria-label="Award: Ghana's 100 Most Influential People 2024">
           <p class="about-award-label">★ Recognised as</p>
           <p class="about-award-title">Ghana's 100 Most Influential People — 2024</p>
@@ -2075,7 +2159,7 @@
         </div>
 
         <div class="btn-row reveal d4" style="margin-top:2rem;">
-          <a class="btn-primary" href="#contact">Book an Appointment</a>
+          <a class="btn-primary" href="#contact" data-enquiry-topic="Book an Appointment with Chief Mefful">Book an Appointment</a>
         </div>
       </div>
 
@@ -2099,8 +2183,11 @@
     <div id="tab-rohi" class="m-panel" role="tabpanel" aria-labelledby="tab-btn-rohi">
       <div class="ministry-grid">
         <div class="reveal">
-          <div class="ministry-banner" aria-hidden="true">
-            <span class="m-cross">✝</span>
+          <div class="ministry-banner">
+            <span class="m-cross" aria-hidden="true">✝</span>
+            <div class="ministry-banner-logo">
+              <img src="images/logos/rohi-church.webp" alt="The Rohi Church logo" width="240" height="240" loading="lazy" />
+            </div>
             <p class="ministry-banner-title">The Rohi Church<br/>Where God Shepherds His People</p>
           </div>
           <div class="ministry-pillars">
@@ -2197,14 +2284,17 @@
 
     <div class="politics-layout">
       <div class="reveal">
-        <img
-          class="politics-photo"
-          src="photo_2026-11-27_13-36-20.jpg"
-          alt="Chief Emmanuel Mefful speaking on his Ashaiman Constituency development vision"
-          width="1080"
-          height="1261"
-          loading="lazy"
-        />
+        <picture>
+          <source srcset="images/portrait-campaign.webp" type="image/webp" />
+          <img
+            class="politics-photo"
+            src="photo_2026-11-27_13-36-20.jpg"
+            alt="Chief Emmanuel Mefful speaking on his Ashaiman Constituency development vision"
+            width="1080"
+            height="1261"
+            loading="lazy"
+          />
+        </picture>
       </div>
       <div class="reveal d2">
         <p class="politics-active-label">Aspiring Member of Parliament · Ashaiman Constituency</p>
@@ -2256,7 +2346,7 @@
 
       <article class="brand-card reveal d1">
         <div class="brand-logo-ph has-logo">
-          <img src="logo-hotjobs-africa.png" alt="HotJobs Africa logo" width="150" height="150" loading="lazy" />
+          <img src="images/logos/hotjobs-africa.webp" alt="HotJobs Africa logo" width="150" height="150" loading="lazy" />
         </div>
         <p class="brand-cat">Employment · Career Development</p>
         <h3 class="brand-name">HotJobs Africa</h3>
@@ -2265,7 +2355,7 @@
 
       <article class="brand-card reveal d2">
         <div class="brand-logo-ph has-logo">
-          <img src="logo-the-mint.png" alt="Mint Microfinance logo" width="453" height="98" loading="lazy" />
+          <img src="images/logos/the-mint.webp" alt="Mint Microfinance logo" width="453" height="98" loading="lazy" />
         </div>
         <p class="brand-cat">Financial Services · SME Finance</p>
         <h3 class="brand-name">Mint Microfinance</h3>
@@ -2273,9 +2363,8 @@
       </article>
 
       <article class="brand-card reveal d3">
-        <div class="brand-logo-ph" title="Replace with Mintys logo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          <span>Logo Placeholder</span>
+        <div class="brand-logo-ph has-logo">
+          <img src="images/logos/mintys.webp" alt="Mintys Kitchen logo" width="240" height="240" loading="lazy" />
         </div>
         <p class="brand-cat">Hospitality · Corporate Catering</p>
         <h3 class="brand-name">Mintys</h3>
@@ -2284,7 +2373,7 @@
 
       <article class="brand-card reveal d1">
         <div class="brand-logo-ph has-logo">
-          <img src="logo-rohi-school.png" alt="The Rohi School logo" width="222" height="234" loading="lazy" />
+          <img src="images/logos/rohi-school.webp" alt="The Rohi School logo" width="222" height="234" loading="lazy" />
         </div>
         <p class="brand-cat">Education · Child Development</p>
         <h3 class="brand-name">The Rohi School</h3>
@@ -2293,7 +2382,7 @@
 
       <article class="brand-card reveal d2">
         <div class="brand-logo-ph has-logo">
-          <img src="logo-dap-security.png" alt="DAP Security logo" width="80" height="80" loading="lazy" />
+          <img src="images/logos/dap-security.webp" alt="DAP Security logo" width="80" height="80" loading="lazy" />
         </div>
         <p class="brand-cat">Security · Protection Services</p>
         <h3 class="brand-name">DAP Security</h3>
@@ -2301,9 +2390,8 @@
       </article>
 
       <article class="brand-card reveal d3">
-        <div class="brand-logo-ph" title="Replace with Mint Properties logo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          <span>Logo Placeholder</span>
+        <div class="brand-logo-ph has-logo">
+          <img src="images/logos/mint-properties.webp" alt="Mint Properties logo" width="200" height="200" loading="lazy" />
         </div>
         <p class="brand-cat">Real Estate · Property Management</p>
         <h3 class="brand-name">Mint Properties</h3>
@@ -2312,8 +2400,8 @@
 
       <article class="brand-card brand-card-featured reveal d1">
         <div class="brand-featured-inner">
-          <div class="brand-logo-ph has-logo" style="min-width:160px;width:100%;">
-            <img src="logo-hebrew-medical.png" alt="Hebrew Medical Center logo" width="230" height="234" loading="lazy" />
+          <div class="brand-logo-ph has-logo logo-dark" style="min-width:160px;width:100%;">
+            <img src="images/logos/hebrew-medical.webp" alt="Hebrew Medical Center logo" width="222" height="234" loading="lazy" />
           </div>
           <div>
             <p class="brand-cat">Healthcare · Community Medicine</p>
@@ -2338,44 +2426,42 @@
     </div>
 
     <div class="gallery-grid reveal d2">
-      <div class="g-item span-col span-row">
-        <img src="photo_2026-11-27_13-36-20.jpg" alt="Chief Emmanuel Mefful engaging on the Ashaiman constituency campaign" width="1080" height="1261" loading="lazy" />
-        <div class="g-overlay" aria-hidden="true"></div>
-      </div>
-      <div class="g-item">
-        <img src="photo_2026-11-27_13-36-02.jpg" alt="Pastor Emmanuel Mefful formal portrait" width="853" height="1280" loading="lazy" />
-        <div class="g-overlay" aria-hidden="true"></div>
-      </div>
-      <div class="g-item" aria-label="Gallery placeholder">
-        <div class="g-placeholder" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          <span>Add Photo</span>
-        </div>
-      </div>
-      <div class="g-item" aria-label="Gallery placeholder">
-        <div class="g-placeholder" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          <span>Add Photo</span>
-        </div>
-      </div>
-      <div class="g-item" aria-label="Gallery placeholder">
-        <div class="g-placeholder" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          <span>Add Photo</span>
-        </div>
-      </div>
-      <div class="g-item" aria-label="Gallery placeholder">
-        <div class="g-placeholder" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          <span>Add Photo</span>
-        </div>
-      </div>
-      <div class="g-item" aria-label="Gallery placeholder">
-        <div class="g-placeholder" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          <span>Add Photo</span>
-        </div>
-      </div>
+      <button type="button" class="g-item span-col span-row" data-lightbox-src="images/portrait-campaign.webp" data-lightbox-caption="Chief Emmanuel Mefful speaking on his Ashaiman Constituency development vision">
+        <img src="images/portrait-campaign.webp" alt="Chief Emmanuel Mefful engaging on the Ashaiman constituency campaign" width="1080" height="1261" loading="lazy" />
+        <div class="g-overlay" aria-hidden="true"><span class="g-caption">Ashaiman Constituency Vision</span></div>
+      </button>
+      <button type="button" class="g-item" data-lightbox-src="images/gallery/outreach-lead.webp" data-lightbox-caption="Pastor Emmanuel Mefful leading The Rohi Church volunteers during a community relief outreach">
+        <img src="images/gallery/outreach-lead.webp" alt="Pastor Emmanuel Mefful leading The Rohi Church community outreach volunteers" width="1200" height="800" loading="lazy" />
+        <div class="g-overlay" aria-hidden="true"><span class="g-caption">Leading Community Outreach</span></div>
+      </button>
+      <button type="button" class="g-item" data-lightbox-src="images/gallery/outreach-greeting.webp" data-lightbox-caption="Pastor Emmanuel Mefful greeting residents during a community relief distribution drive">
+        <img src="images/gallery/outreach-greeting.webp" alt="Pastor Emmanuel Mefful greeting residents during a community relief drive" width="1200" height="857" loading="lazy" />
+        <div class="g-overlay" aria-hidden="true"><span class="g-caption">Community Relief Drive</span></div>
+      </button>
+      <button type="button" class="g-item" data-lightbox-src="images/gallery/doorstep-donation.webp" data-lightbox-caption="The Rohi Church volunteer delivering relief supplies directly to a family's doorstep">
+        <img src="images/gallery/doorstep-donation.webp" alt="The Rohi Church volunteer delivering a relief package to a community doorstep" width="1200" height="857" loading="lazy" />
+        <div class="g-overlay" aria-hidden="true"><span class="g-caption">Doorstep Relief Delivery</span></div>
+      </button>
+      <button type="button" class="g-item" data-lightbox-src="images/gallery/artisans-outreach.webp" data-lightbox-caption="Pastor Emmanuel Mefful and outreach volunteers presenting care packs to local artisans">
+        <img src="images/gallery/artisans-outreach.webp" alt="Pastor Emmanuel Mefful and outreach volunteers supporting local artisans" width="1200" height="857" loading="lazy" />
+        <div class="g-overlay" aria-hidden="true"><span class="g-caption">Supporting Local Artisans</span></div>
+      </button>
+      <button type="button" class="g-item" data-lightbox-src="images/gallery/family-relief.webp" data-lightbox-caption="Outreach volunteers presenting essential supplies to families in the community">
+        <img src="images/gallery/family-relief.webp" alt="Volunteers presenting relief supplies to families in Greater Accra" width="1200" height="857" loading="lazy" />
+        <div class="g-overlay" aria-hidden="true"><span class="g-caption">Family Relief Support</span></div>
+      </button>
+      <button type="button" class="g-item" data-lightbox-src="images/gallery/community-team.webp" data-lightbox-caption="The Rohi Church outreach volunteers mobilizing across neighborhoods to serve families">
+        <img src="images/gallery/community-team.webp" alt="The Rohi Church outreach team mobilizing in the community" width="1200" height="857" loading="lazy" />
+        <div class="g-overlay" aria-hidden="true"><span class="g-caption">Outreach Team Mobilisation</span></div>
+      </button>
+      <button type="button" class="g-item" data-lightbox-src="images/gallery/cement-donation.webp" data-lightbox-caption="Chief Emmanuel Mefful and community leaders presenting donated bags of cement for community development">
+        <img src="images/gallery/cement-donation.webp" alt="Chief Emmanuel Mefful and community leaders donating bags of cement for community development" width="426" height="239" loading="lazy" />
+        <div class="g-overlay" aria-hidden="true"><span class="g-caption">Community Infrastructure Donation</span></div>
+      </button>
+      <button type="button" class="g-item" data-lightbox-src="images/portrait-formal.webp" data-lightbox-caption="Official formal portrait of Chief Emmanuel Mefful">
+        <img src="images/portrait-formal.webp" alt="Pastor Emmanuel Mefful formal portrait" width="853" height="1280" loading="lazy" />
+        <div class="g-overlay" aria-hidden="true"><span class="g-caption">Official Portrait</span></div>
+      </button>
     </div>
 
     <div class="btn-row reveal" style="margin-top:2.5rem;justify-content:center;">
@@ -2473,8 +2559,7 @@
             <p class="media-platform">YouTube</p>
             <h3 class="media-title">The Rohi Church YouTube Channel</h3>
             <p class="media-desc">Watch sermons, teachings, conferences, and messages from Pastor Emmanuel Mefful. Fresh content uploaded regularly for your spiritual growth and encouragement.</p>
-            <!-- TODO: Replace href with official YouTube channel URL -->
-            <a class="media-cta" href="#contact" data-enquiry-topic="Media / Press">Request YouTube Link →</a>
+            <a class="media-cta" href="https://www.youtube.com/@pastoremmanuelmefful" target="_blank" rel="noopener noreferrer">Watch on YouTube →</a>
           </div>
         </div>
       </div>
@@ -2483,10 +2568,9 @@
           <svg class="media-icon" aria-hidden="true"><use href="#ico-mic"/></svg>
           <div>
             <p class="media-platform">Podcast</p>
-            <h3 class="media-title">Pastor Emmanuel Mefful Podcast</h3>
-            <p class="media-desc">Deep-dive conversations, teachings, and prophetic insights from Pastor Emmanuel Mefful. Available on all major podcast platforms — listen wherever you are.</p>
-            <!-- TODO: Replace href with official Podcast feed URL -->
-            <a class="media-cta" href="#contact" data-enquiry-topic="Media / Press">Request Podcast Link →</a>
+            <h3 class="media-title">Emmanuel Mefful Official Podcast</h3>
+            <p class="media-desc">Deep-dive conversations, teachings, and prophetic insights from Pastor Emmanuel Mefful. Available on Apple Podcasts &amp; major podcast platforms — listen wherever you are.</p>
+            <a class="media-cta" href="https://podcasts.apple.com/podcast/emmanuel-mefful-official-podcast/id1492297451" target="_blank" rel="noopener noreferrer">Listen on Podcasts →</a>
           </div>
         </div>
       </div>
@@ -2497,8 +2581,7 @@
             <p class="media-platform">Facebook</p>
             <h3 class="media-title">Follow on Facebook</h3>
             <p class="media-desc">Stay connected with Chief Mefful's latest activities, messages, community updates, and campaign news on Facebook.</p>
-            <!-- TODO: Replace href with official Facebook page URL -->
-            <a class="media-cta" href="#contact" data-enquiry-topic="Media / Press">Connect via Office →</a>
+            <a class="media-cta" href="https://www.facebook.com/PastorEmmanuelMefful/" target="_blank" rel="noopener noreferrer">Follow on Facebook →</a>
           </div>
         </div>
       </div>
@@ -2509,8 +2592,7 @@
             <p class="media-platform">Instagram</p>
             <h3 class="media-title">Follow on Instagram</h3>
             <p class="media-desc">Behind-the-scenes moments, ministry highlights, business milestones, and community stories — a visual window into the life and work of Chief Mefful.</p>
-            <!-- TODO: Replace href with official Instagram profile URL -->
-            <a class="media-cta" href="#contact" data-enquiry-topic="Media / Press">Connect via Office →</a>
+            <a class="media-cta" href="https://www.instagram.com/pastoremmanuelmefful/" target="_blank" rel="noopener noreferrer">Follow on Instagram →</a>
           </div>
         </div>
       </div>
@@ -2548,7 +2630,7 @@
           </div>
         </div>
         <div class="btn-row reveal d4">
-          <a class="btn-outline" href="#contact">Partner with Us</a>
+          <a class="btn-outline" href="#contact" data-enquiry-topic="Philanthropy / Community Partnership">Partner with Us</a>
         </div>
       </div>
 
@@ -2599,11 +2681,11 @@
 <section id="press" aria-label="Press coverage">
   <p class="press-label">As Featured In</p>
   <div class="press-logos" role="list">
+    <a class="press-logo" role="listitem" href="https://www.myjoyonline.com/chief-emmanuel-mefful-of-hotjobs-africa-honoured-at-10th-corporate-ghana-hall-of-fame/" target="_blank" rel="noopener noreferrer" aria-label="Read coverage on MyJoyOnline">MyJoyOnline</a>
+    <a class="press-logo" role="listitem" href="https://www.graphic.com.gh/business/business-news/hotjobs-africa-ceo-chief-emmanuel-mefful-named-among-ghanas-100-most-influential-people.html" target="_blank" rel="noopener noreferrer" aria-label="Read coverage on Daily Graphic">Daily Graphic</a>
+    <a class="press-logo" role="listitem" href="https://www.citinewsroom.com/2025/11/hotjobs-africa-hosts-hot-festival-2025-chief-mefful-leads-day-of-sports-gaming-fun/" target="_blank" rel="noopener noreferrer" aria-label="Read coverage on Citinewsroom">Citinewsroom</a>
     <span class="press-logo" role="listitem">3News</span>
-    <span class="press-logo" role="listitem">Citinewsroom</span>
     <span class="press-logo" role="listitem">GhanaWeb</span>
-    <span class="press-logo" role="listitem">Daily Graphic</span>
-    <span class="press-logo" role="listitem">MyJoyOnline</span>
     <span class="press-logo" role="listitem">Pulse Ghana</span>
   </div>
 </section>
@@ -2630,6 +2712,15 @@
         </div>
         <div class="contact-detail reveal d3">
           <div class="contact-detail-icon">
+            <svg width="16" height="16" aria-hidden="true"><use href="#ico-phone"/></svg>
+          </div>
+          <div>
+            <p class="contact-detail-label">Phone &amp; WhatsApp</p>
+            <p class="contact-detail-value"><a href="tel:+233204336002">+233 (0) 20 433 6002</a> &nbsp;·&nbsp; <a href="https://wa.me/233204336002" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+          </div>
+        </div>
+        <div class="contact-detail reveal d3">
+          <div class="contact-detail-icon">
             <svg width="16" height="16" aria-hidden="true"><use href="#ico-pin"/></svg>
           </div>
           <div>
@@ -2638,19 +2729,21 @@
           </div>
         </div>
 
-        <!-- TODO: Replace #contact hrefs with verified official profile URLs -->
+        <!-- Social media channels -->
         <div class="social-row reveal d4" aria-label="Social media channels">
-          <a class="social-btn" href="#contact" data-enquiry-topic="Media / Press" aria-label="Facebook (enquire via office)" title="Facebook">𝐟</a>
-          <a class="social-btn" href="#contact" data-enquiry-topic="Media / Press" aria-label="Instagram (enquire via office)" title="Instagram">◎</a>
-          <a class="social-btn" href="#contact" data-enquiry-topic="Media / Press" aria-label="X / Twitter (enquire via office)" title="X">𝕏</a>
-          <a class="social-btn" href="#contact" data-enquiry-topic="Media / Press" aria-label="YouTube (enquire via office)" title="YouTube">▶</a>
-          <a class="social-btn" href="#contact" data-enquiry-topic="Media / Press" aria-label="LinkedIn (enquire via office)" title="LinkedIn">in</a>
+          <a class="social-btn" href="https://www.facebook.com/PastorEmmanuelMefful/" target="_blank" rel="noopener noreferrer" aria-label="Facebook — @PastorEmmanuelMefful" title="Facebook">𝐟</a>
+          <a class="social-btn" href="https://www.instagram.com/pastoremmanuelmefful/" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @pastoremmanuelmefful" title="Instagram">◎</a>
+          <a class="social-btn" href="https://x.com/pastoremmanuelmefful" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter — @pastoremmanuelmefful" title="X / Twitter">𝕏</a>
+          <a class="social-btn" href="https://www.youtube.com/@pastoremmanuelmefful" target="_blank" rel="noopener noreferrer" aria-label="YouTube — @pastoremmanuelmefful" title="YouTube">▶</a>
+          <a class="social-btn" href="https://www.linkedin.com/in/pastoremmanuelmefful/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — @pastoremmanuelmefful" title="LinkedIn">in</a>
         </div>
       </div>
 
       <div class="reveal d2">
-        <!-- TODO: Set action to your form endpoint (e.g. Formspree or Vercel API route) when backend is ready -->
-        <form class="contact-form" id="contact-form" action="mailto:info@pastoremmanuelmefful.com" method="post" novalidate>
+        <form class="contact-form" id="contact-form" action="https://formsubmit.co/info@pastoremmanuelmefful.com" method="post" novalidate>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
           <div class="form-row">
             <div class="form-group">
               <label for="fname">First Name <span aria-hidden="true">*</span></label>
@@ -2753,6 +2846,15 @@
   </div>
 </dialog>
 
+<!-- ═══ GALLERY LIGHTBOX MODAL ════════════════════════════════ -->
+<dialog id="gallery-lightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
+  <div class="lightbox-bar">
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+    <button type="button" class="modal-close-btn" id="close-lightbox-btn" aria-label="Close photo preview">×</button>
+  </div>
+  <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+</dialog>
+
 <!-- ═══ FOOTER ════════════════════════════════════════════════ -->
 <footer>
   <div class="footer-logo">CHIEF <span>MEFFUL</span></div>
@@ -2771,8 +2873,7 @@
 
 
 <!-- ═══ WHATSAPP FLOAT ════════════════════════════════════════ -->
-<!-- TODO: Replace href with https://wa.me/233XXXXXXXXX once official campaign/office WhatsApp number is assigned -->
-<a class="wa-float" href="#contact" data-enquiry-topic="Book an Appointment with Chief Mefful" aria-label="Contact Chief Mefful's office">
+<a class="wa-float" href="https://wa.me/233204336002?text=Hello%20Chief%20Mefful%27s%20Office%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat with Chief Mefful's office on WhatsApp (+233 20 433 6002)">
   <svg width="26" height="26" aria-hidden="true"><use href="#ico-whatsapp"/></svg>
 </a>
 
@@ -2833,6 +2934,25 @@
   closeManifestoBtn?.addEventListener('click', () => manifestoDialog.close());
   manifestoCloseFooter?.addEventListener('click', () => manifestoDialog.close());
   manifestoSupportLink?.addEventListener('click', () => manifestoDialog.close());
+
+  /* ── Gallery lightbox modal ── */
+  const lightboxDialog = document.getElementById('gallery-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+
+  document.querySelectorAll('.g-item[data-lightbox-src]').forEach((item) => {
+    item.addEventListener('click', () => {
+      if (!lightboxDialog || !lightboxImg || !lightboxCaption) return;
+      const src = item.getAttribute('data-lightbox-src');
+      const caption = item.getAttribute('data-lightbox-caption') || '';
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightboxDialog.showModal();
+    });
+  });
+  closeLightboxBtn?.addEventListener('click', () => lightboxDialog?.close());
 
   /* ── Pre-select enquiry topic from contextual CTAs ── */
   const enquirySelect = document.getElementById('enquiry');
@@ -2993,7 +3113,7 @@
       syncAria(el, !isValid);
     };
 
-    contactForm.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
+    contactForm.querySelectorAll('input:not([type="hidden"]):not([name="_honey"]), select, textarea').forEach((el) => syncAria(el));
 
     contactForm.addEventListener('blur', (e) => {
       const el = e.target;
@@ -3032,9 +3152,9 @@
       }
     }, true);
 
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const fields = [...contactForm.querySelectorAll('input, select, textarea')];
+      const fields = [...contactForm.querySelectorAll('input:not([type="hidden"]):not([name="_honey"]), select, textarea')];
       let firstInvalid = null;
 
       fields.forEach((el) => {
@@ -3060,25 +3180,78 @@
       }
 
       const data = new FormData(contactForm);
+      if (data.get('_honey')) return;
+
       const name = `${data.get('first_name')} ${data.get('last_name')}`.trim();
       const topic = data.get('enquiry');
       const email = data.get('email');
       const phone = data.get('phone') || 'Not provided';
       const msg = data.get('message');
 
-      const subject = encodeURIComponent(`[Chief Mefful Website] ${topic} — ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nEnquiry: ${topic}\n\n${msg}`);
-      const mailtoHref = `mailto:info@pastoremmanuelmefful.com?subject=${subject}&body=${body}`;
+      const subject = `[Chief Mefful Website] ${topic} — ${name}`;
+      const plainBody = `Name: ${name}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nEnquiry: ${topic}\n\n${msg}`;
+      const mailtoHref = `mailto:info@pastoremmanuelmefful.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
+      const waHref = `https://wa.me/233204336002?text=${encodeURIComponent(`Hello Chief Mefful's Office,\n\n${plainBody}`)}`;
+
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalLabel = submitBtn?.textContent?.trim() || 'Submit Enquiry';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Enquiry...';
+      }
+
+      let delivered = false;
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/info@pastoremmanuelmefful.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            phone,
+            enquiry: topic,
+            message: msg,
+            _subject: subject,
+            _template: 'table'
+          })
+        });
+        if (res.ok) {
+          const json = await res.json();
+          delivered = json.success === 'true' || json.success === true;
+        }
+      } catch (_) {
+        delivered = false;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      }
 
       formStatus.replaceChildren();
       const strong = document.createElement('strong');
-      strong.textContent = `Thank you, ${name}. `;
-      const text = document.createTextNode('Your enquiry is ready to send — ');
-      const link = document.createElement('a');
-      link.href = mailtoHref;
-      link.textContent = 'click here to open your email client';
-      const tail = document.createTextNode(' or email info@pastoremmanuelmefful.com directly.');
-      formStatus.append(strong, text, link, tail);
+      const waLink = document.createElement('a');
+      waLink.href = waHref;
+      waLink.target = '_blank';
+      waLink.rel = 'noopener noreferrer';
+      waLink.textContent = 'send via WhatsApp';
+
+      if (delivered) {
+        strong.textContent = `Thank you, ${name}. `;
+        const t1 = document.createTextNode('Your enquiry has been received by Chief Mefful\'s office. For urgent matters, you can also ');
+        const t2 = document.createTextNode(' or call +233 (0) 20 433 6002.');
+        formStatus.append(strong, t1, waLink, t2);
+      } else {
+        strong.textContent = `Thank you, ${name}. `;
+        const t1 = document.createTextNode('Complete sending your enquiry directly — ');
+        const emailLink = document.createElement('a');
+        emailLink.href = mailtoHref;
+        emailLink.textContent = 'open in your email app';
+        const t2 = document.createTextNode(' or ');
+        const t3 = document.createTextNode('.');
+        formStatus.append(strong, t1, emailLink, t2, waLink, t3);
+      }
+
       formStatus.classList.add('visible');
       contactForm.reset();
       fields.forEach((el) => {

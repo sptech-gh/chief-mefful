@@ -1,0 +1,12 @@
+# Raw source media & local editor files excluded from Vercel deployment
+donations/
+.claude/
+hebrew medical center.webp
+mint properties.jpg
+mintys kitchen.jpg
+the rohi church.jpg
+logo-dap-security.png
+logo-hebrew-medical.png
+logo-hotjobs-africa.png
+logo-rohi-school.png
+logo-the-mint.png
