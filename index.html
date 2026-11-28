@@ -2523,10 +2523,6 @@
         <div class="g-overlay" aria-hidden="true"><span class="g-caption">Official Portrait</span></div>
       </button>
     </div>
-
-    <div class="btn-row reveal" style="margin-top:2.5rem;justify-content:center;">
-      <a class="btn-outline" href="#contact" data-enquiry-topic="Media / Press">Request Media &amp; Event Photos</a>
-    </div>
   </div>
 </section>
 
@@ -2851,11 +2847,6 @@
               <svg class="select-chevron" aria-hidden="true"><use href="#ico-chevron"/></svg>
             </div>
             <span id="enquiry-error" class="error-msg"><span role="img" aria-label="Error">✕</span> Please choose an enquiry topic.</span>
-          </div>
-          <div class="form-group">
-            <label for="message">Message <span aria-hidden="true">*</span></label>
-            <textarea id="message" name="message" rows="4" placeholder="How can Chief Mefful's office assist you?" required minlength="10" data-error="message-error"></textarea>
-            <span id="message-error" class="error-msg"><span role="img" aria-label="Error">✕</span> Please enter a brief message (at least 10 characters).</span>
           </div>
           <button type="submit" class="btn-primary" style="width:100%;">
             Submit Enquiry
@@ -3330,10 +3321,9 @@
       const topic = data.get('enquiry');
       const email = data.get('email');
       const phone = data.get('phone') || 'Not provided';
-      const msg = data.get('message');
 
       const subject = `[Chief Mefful Website] ${topic} — ${name}`;
-      const plainBody = `Name: ${name}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nEnquiry: ${topic}\n\n${msg}`;
+      const plainBody = `Name: ${name}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nEnquiry: ${topic}`;
       const mailtoHref = `mailto:info@pastoremmanuelmefful.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
       const waHref = `https://wa.me/233204336002?text=${encodeURIComponent(`Hello Chief Mefful's Office,\n\n${plainBody}`)}`;
 
@@ -3354,7 +3344,6 @@
             email,
             phone,
             enquiry: topic,
-            message: msg,
             _subject: subject,
             _template: 'table'
           })
