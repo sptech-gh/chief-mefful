@@ -741,20 +741,23 @@
   .badge-strip {
     background: var(--gold);
     padding: 0.65rem 0;
+    width: 100%;
     overflow: hidden;
-    /* force GPU layer so iOS Safari animates smoothly */
-    -webkit-transform: translateZ(0);
-    transform: translateZ(0);
+    overflow-x: clip;
+    display: flex;
   }
   .badge-strip-track {
     display: flex;
-    width: max-content;
+    flex-shrink: 0;
+    align-items: center;
     gap: 2.5rem;
+    padding-right: 2.5rem;
     white-space: nowrap;
     will-change: transform;
-    -webkit-animation: marquee 32s linear infinite;
-    animation: marquee 32s linear infinite;
-    padding: 0 1.5rem;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    -webkit-animation: marquee 28s linear infinite;
+    animation: marquee 28s linear infinite;
   }
   .badge-strip-track span {
     font-family: 'Inter', sans-serif;
@@ -765,8 +768,14 @@
     color: var(--bg-deep);
     flex-shrink: 0;
   }
-  @-webkit-keyframes marquee { from { -webkit-transform: translateX(0); transform: translateX(0); } to { -webkit-transform: translateX(-50%); transform: translateX(-50%); } }
-  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @-webkit-keyframes marquee {
+    0%   { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
+    100% { -webkit-transform: translate3d(-100%, 0, 0); transform: translate3d(-100%, 0, 0); }
+  }
+  @keyframes marquee {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-100%, 0, 0); }
+  }
 
   /* ══════════════════════════════════════════════
      TWO CALLINGS
@@ -1985,7 +1994,7 @@
      REDUCED MOTION
   ══════════════════════════════════════════════ */
   @media (prefers-reduced-motion: reduce) {
-    .reveal, .badge-strip-track, .scroll-line, .politics-active-label::before {
+    .reveal, .scroll-line, .politics-active-label::before {
       animation: none;
       transition: none;
       opacity: 1;
@@ -2114,6 +2123,8 @@
     <span>Mintys</span><span>·</span><span>The Rohi School</span><span>·</span>
     <span>DAP Security</span><span>·</span><span>Mint Properties</span><span>·</span>
     <span>Hebrew Medical Center</span><span>·</span><span>Ghana's 100 Most Influential — 2024</span><span>·</span>
+  </div>
+  <div class="badge-strip-track">
     <span>The Rohi Church</span><span>·</span><span>International Ministers Network</span><span>·</span>
     <span>HotJobs Africa</span><span>·</span><span>Mint Microfinance</span><span>·</span>
     <span>Mintys</span><span>·</span><span>The Rohi School</span><span>·</span>
