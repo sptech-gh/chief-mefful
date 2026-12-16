@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chief Emmanuel Mefful — Pastor · Entrepreneur · Aspiring MP, Ashaiman</title>
-  <meta name="description" content="Official website of Chief Emmanuel Mefful — Lead Pastor of The Rohi Church, CEO of HotJobs Africa, philanthropist &amp; Aspiring MP for Ashaiman, Ghana." />
+  <meta name="description" content="Official website of Chief Emmanuel Mefful — Lead Pastor of The Rohi Church, Founder of the Pastor Emmanuel Mefful Foundation (PEM Foundation), CEO of HotJobs Africa &amp; Aspiring MP for Ashaiman, Ghana." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Chief Emmanuel Mefful" />
   <meta name="theme-color" content="#070B14" />
@@ -52,7 +52,7 @@
         "url": "https://chief-mefful.vercel.app/",
         "image": "https://chief-mefful.vercel.app/photo_2026-11-27_13-36-02.jpg",
         "email": "mailto:info@pastoremmanuelmefful.com",
-        "telephone": "+233204336002",
+        "telephone": "+233556366508",
         "sameAs": [
           "https://www.facebook.com/PastorEmmanuelMefful/",
           "https://www.instagram.com/pastoremmanuelmefful/",
@@ -79,8 +79,19 @@
           { "@type": "Organization", "name": "The Rohi School" },
           { "@type": "Organization", "name": "DAP Security" },
           { "@type": "Organization", "name": "Mint Properties" },
-          { "@type": "MedicalClinic", "name": "Hebrew Medical Center", "address": { "@type": "PostalAddress", "addressLocality": "Ashaiman", "addressRegion": "Greater Accra", "addressCountry": "GH" } }
+          { "@type": "MedicalClinic", "name": "Hebrew Medical Center", "address": { "@type": "PostalAddress", "addressLocality": "Ashaiman", "addressRegion": "Greater Accra", "addressCountry": "GH" } },
+          { "@type": "NGO", "name": "Pastor Emmanuel Mefful Foundation", "alternateName": "PEM Foundation" }
         ]
+      },
+      {
+        "@type": "NGO",
+        "@id": "https://chief-mefful.vercel.app/#pem-foundation",
+        "name": "Pastor Emmanuel Mefful Foundation",
+        "alternateName": "PEM Foundation",
+        "foundingDate": "2020",
+        "telephone": "+233556366508",
+        "founder": { "@id": "https://chief-mefful.vercel.app/#person" },
+        "description": "Non-profit organization established in 2020 during the COVID-19 era focusing on women development, sport development, youth empowerment, and health support and awareness creation in Ghana."
       },
       {
         "@type": "Book",
@@ -574,7 +585,7 @@
   .nav-links-desktop {
     display: none;
     list-style: none;
-    gap: 1.8rem;
+    gap: clamp(0.85rem, 1.4vw, 1.65rem);
     align-items: center;
   }
   .nav-links-desktop a {
@@ -1358,7 +1369,7 @@
   /* ══════════════════════════════════════════════
      GALLERY
   ══════════════════════════════════════════════ */
-  #gallery { background: var(--bg-deep); }
+  #gallery { background: var(--bg-mid); }
 
   .gallery-grid {
     display: grid;
@@ -1430,24 +1441,70 @@
     gap: 1rem;
     margin-bottom: 0.85rem;
   }
+  .lightbox-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+  .lightbox-counter {
+    font-family: 'Inter', sans-serif;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
   .lightbox-caption {
     font-family: 'Inter', sans-serif;
     font-size: var(--text-sm);
     color: var(--muted);
     line-height: 1.45;
   }
+  .lightbox-stage {
+    position: relative;
+    background: #030508;
+  }
   .lightbox-img {
     width: 100%;
-    max-height: 75svh;
+    max-height: 70svh;
     object-fit: contain;
     background: #030508;
     display: block;
+  }
+  .lightbox-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+  }
+  .lightbox-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.55rem 1.1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .lightbox-nav-btn:hover, .lightbox-nav-btn:focus-visible {
+    border-color: var(--gold);
+    color: var(--gold);
   }
 
   /* ══════════════════════════════════════════════
      BOOKS
   ══════════════════════════════════════════════ */
-  #books { background: var(--bg-mid); }
+  #books { background: var(--bg-deep); }
 
   .books-intro {
     font-family: 'Inter', sans-serif;
@@ -1531,7 +1588,7 @@
   /* ══════════════════════════════════════════════
      MEDIA HUB
   ══════════════════════════════════════════════ */
-  #media { background: var(--bg-deep); }
+  #media { background: var(--bg-mid); }
 
   .media-grid {
     display: grid;
@@ -1585,22 +1642,85 @@
   .media-cta:hover { background: var(--gold); color: var(--bg-deep); }
 
   /* ══════════════════════════════════════════════
-     PHILANTHROPY
+     PASTOR EMMANUEL MEFFUL FOUNDATION (PEM FOUNDATION)
   ══════════════════════════════════════════════ */
-  #philanthropy { background: var(--bg-mid); }
+  #foundation { background: var(--bg-deep); }
 
-  .philanthropy-layout {
+  .foundation-layout {
     display: grid;
     grid-template-columns: 1fr;
     gap: clamp(3rem, 7vw, 5rem);
     align-items: start;
   }
-  .philanthropy-body {
+  .foundation-brand {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .foundation-logo-wrap {
+    width: clamp(76px, 14vw, 108px);
+    aspect-ratio: 400 / 381;
+    padding: 0.45rem;
+    background: radial-gradient(circle at center, rgba(201,168,76,0.12), rgba(13,21,38,0.95));
+    border: 1px solid rgba(201,168,76,0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .foundation-logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .foundation-brand-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .foundation-est-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    font-family: 'Inter', sans-serif;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    border: 1px solid var(--border);
+    background: rgba(201,168,76,0.06);
+    padding: 0.35rem 0.75rem;
+  }
+  .foundation-body {
     font-family: 'Inter', sans-serif;
     font-size: var(--text-lg);
     line-height: 1.75;
     color: rgba(245,245,240,0.88);
     margin-bottom: 1.5rem;
+  }
+  .foundation-gallery-wrap {
+    border-top: 1px solid var(--border);
+    padding-top: clamp(2.5rem, 6vw, 4rem);
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .foundation-gallery-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .foundation-gallery-head p.foundation-gallery-intro {
+    font-family: 'Inter', sans-serif;
+    font-size: var(--text-base);
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 620px;
+  }
+  .pem-gallery-grid {
+    grid-auto-rows: clamp(160px, 28vw, 240px);
   }
   .impact-numbers {
     display: grid;
@@ -1734,6 +1854,12 @@
   .contact-detail-value { font-size: var(--text-sm); color: var(--white); }
   .contact-detail-value a { text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 1px; }
   .contact-detail-value a:hover { color: var(--gold); border-color: var(--gold); }
+  .contact-detail-note {
+    font-size: var(--text-xs);
+    color: var(--muted);
+    margin-top: 0.3rem;
+    line-height: 1.5;
+  }
 
   .social-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
   .social-btn {
@@ -1958,8 +2084,8 @@
     /* Media 2 col */
     .media-grid { grid-template-columns: 1fr 1fr; }
 
-    /* Philanthropy 2 col */
-    .philanthropy-layout { grid-template-columns: 1fr 1fr; }
+    /* Foundation 2 col */
+    .foundation-layout { grid-template-columns: 1fr 1fr; }
 
     /* Contact 2 col */
     .contact-layout { grid-template-columns: 1fr 1.4fr; }
@@ -1986,7 +2112,7 @@
      LARGE DESKTOP  ≥ 1280px
   ══════════════════════════════════════════════ */
   @media (min-width: 1280px) {
-    .nav-links-desktop { gap: 2.4rem; }
+    .nav-links-desktop { gap: 1.9rem; }
     .contact-layout { grid-template-columns: 1fr 1.6fr; }
   }
 
@@ -2049,8 +2175,9 @@
       <li><a href="#ministry">Ministry</a></li>
       <li><a href="#politics">Politics</a></li>
       <li><a href="#business">Business</a></li>
-      <li><a href="#books">Books</a></li>
+      <li><a href="#foundation">Foundation</a></li>
       <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#books">Books</a></li>
       <li><a href="#media">Media</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -2070,8 +2197,9 @@
   <a href="#ministry">Ministry</a>
   <a href="#politics">Politics</a>
   <a href="#business">Business</a>
-  <a href="#books">Books</a>
+  <a href="#foundation">Foundation</a>
   <a href="#gallery">Gallery</a>
+  <a href="#books">Books</a>
   <a href="#media">Media</a>
   <a href="#contact" class="nav-menu-cta">Connect</a>
 </dialog>
@@ -2122,14 +2250,14 @@
     <span>HotJobs Africa</span><span>·</span><span>Mint Microfinance</span><span>·</span>
     <span>Mintys</span><span>·</span><span>The Rohi School</span><span>·</span>
     <span>DAP Security</span><span>·</span><span>Mint Properties</span><span>·</span>
-    <span>Hebrew Medical Center</span><span>·</span><span>Ghana's 100 Most Influential — 2024</span><span>·</span>
+    <span>Hebrew Medical Center</span><span>·</span><span>PEM Foundation</span><span>·</span><span>Ghana's 100 Most Influential — 2024</span><span>·</span>
   </div>
   <div class="badge-strip-track">
     <span>The Rohi Church</span><span>·</span><span>International Ministers Network</span><span>·</span>
     <span>HotJobs Africa</span><span>·</span><span>Mint Microfinance</span><span>·</span>
     <span>Mintys</span><span>·</span><span>The Rohi School</span><span>·</span>
     <span>DAP Security</span><span>·</span><span>Mint Properties</span><span>·</span>
-    <span>Hebrew Medical Center</span><span>·</span><span>Ghana's 100 Most Influential — 2024</span><span>·</span>
+    <span>Hebrew Medical Center</span><span>·</span><span>PEM Foundation</span><span>·</span><span>Ghana's 100 Most Influential — 2024</span><span>·</span>
   </div>
 </div>
 
@@ -2487,6 +2615,205 @@
 </section>
 
 
+<!-- ═══ PASTOR EMMANUEL MEFFUL FOUNDATION ═════════════════════ -->
+<section id="foundation" aria-labelledby="foundation-heading">
+  <div class="section-wrap">
+    <div class="foundation-layout">
+
+      <div>
+        <div class="foundation-brand reveal">
+          <div class="foundation-logo-wrap">
+            <img
+              src="images/logos/pem-foundation.webp"
+              alt="Pastor Emmanuel Mefful Foundation (PEM Foundation) official logo"
+              width="400"
+              height="381"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="foundation-brand-meta">
+            <p class="section-label" style="margin-bottom:0;">PEM Foundation</p>
+            <span class="foundation-est-badge">Non-Profit · Est. 2020 (COVID-19 Era)</span>
+          </div>
+        </div>
+
+        <h2 class="section-title reveal d1" id="foundation-heading">Pastor Emmanuel Mefful<br/><span class="gold">Foundation</span></h2>
+        <p class="foundation-body reveal d2">
+          <strong>PEM Foundation</strong> is a non-profit making organization established in <strong>2020 during the COVID-19 era</strong> to stand with vulnerable families, uplift communities, and create lasting social impact across Ashaiman, Tema, and Ghana.
+        </p>
+
+        <div class="impact-numbers reveal d3">
+          <div>
+            <p class="impact-num">2020</p>
+            <p class="impact-label">Founded (COVID Era)</p>
+          </div>
+          <div>
+            <p class="impact-num">4</p>
+            <p class="impact-label">Core Focus Areas</p>
+          </div>
+          <div>
+            <p class="impact-num">Non-Profit</p>
+            <p class="impact-label">Community Mandate</p>
+          </div>
+          <div>
+            <p class="impact-num">100%</p>
+            <p class="impact-label">People-First Impact</p>
+          </div>
+        </div>
+
+        <div class="btn-row reveal d4">
+          <a class="btn-primary" href="#contact" data-enquiry-topic="PEM Foundation — Partnership &amp; Support">Partner with the Foundation</a>
+          <a class="btn-outline" href="tel:+233556366508">Call 055 636 6508</a>
+        </div>
+      </div>
+
+      <div class="initiative-list reveal d2">
+        <div class="initiative">
+          <svg class="initiative-icon" aria-hidden="true"><use href="#ico-people"/></svg>
+          <div>
+            <h3 class="initiative-title">Women Development</h3>
+            <p class="initiative-desc">Helping women with soft loans and practical skill training, while supporting young girls with school fees so they can achieve financial independence and complete their education.</p>
+          </div>
+        </div>
+        <div class="initiative">
+          <svg class="initiative-icon" aria-hidden="true"><use href="#ico-trophy"/></svg>
+          <div>
+            <h3 class="initiative-title">Sport Development</h3>
+            <p class="initiative-desc">Helping the youth discover and develop their talent in sports through grassroots mentorship, equipment support, and community sporting initiatives.</p>
+          </div>
+        </div>
+        <div class="initiative">
+          <svg class="initiative-icon" aria-hidden="true"><use href="#ico-gradcap"/></svg>
+          <div>
+            <h3 class="initiative-title">Youth Empowerment</h3>
+            <p class="initiative-desc">Empowering the youth with hands-on training, career mentorship, jobs, and marketable skills to build sustainable livelihoods.</p>
+          </div>
+        </div>
+        <div class="initiative">
+          <svg class="initiative-icon" aria-hidden="true"><use href="#ico-medcross"/></svg>
+          <div>
+            <h3 class="initiative-title">Health Support &amp; Awareness Creation</h3>
+            <p class="initiative-desc">Organising free community health screenings — including breast cancer screening campaigns — alongside vital health education and awareness creation.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="foundation-gallery-wrap" id="foundation-gallery">
+      <div class="foundation-gallery-head">
+        <p class="section-label reveal">Foundation Gallery</p>
+        <h3 class="section-title reveal d1" style="margin-bottom:0.25rem;">PEM Foundation <span class="gold">in Action</span></h3>
+        <p class="foundation-gallery-intro reveal d2">Highlights from health screening campaigns, women's outreach, and youth empowerment conferences led by Pastor Emmanuel Mefful.</p>
+      </div>
+
+      <div class="gallery-grid pem-gallery-grid reveal d2" data-gallery-group="pem">
+        <button type="button" class="g-item span-row" data-gallery-group="pem" data-lightbox-src="images/pem/founder-portrait.webp" data-lightbox-caption="Pastor Emmanuel Mefful — Founder of the Pastor Emmanuel Mefful Foundation (PEM Foundation)">
+          <img
+            src="images/pem/founder-portrait.webp"
+            srcset="images/pem/founder-portrait-600.webp 400w, images/pem/founder-portrait.webp 667w"
+            sizes="(min-width: 768px) 25vw, 50vw"
+            alt="Pastor Emmanuel Mefful, Founder of PEM Foundation"
+            width="667"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+            style="object-position: center 15%;"
+          />
+          <div class="g-overlay" aria-hidden="true"><span class="g-caption">Founder · PEM Foundation</span></div>
+        </button>
+
+        <button type="button" class="g-item" data-gallery-group="pem" data-lightbox-src="images/pem/breast-screening-campaign.webp" data-lightbox-caption="PEM Foundation October Breast Screening Campaign — Pastor Emmanuel Mefful with women and community leaders">
+          <img
+            src="images/pem/breast-screening-campaign.webp"
+            srcset="images/pem/breast-screening-campaign-600.webp 600w, images/pem/breast-screening-campaign.webp 1200w"
+            sizes="(min-width: 768px) 25vw, 50vw"
+            alt="PEM Foundation October Breast Screening Campaign with community women"
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="g-overlay" aria-hidden="true"><span class="g-caption">Breast Screening Campaign</span></div>
+        </button>
+
+        <button type="button" class="g-item" data-gallery-group="pem" data-lightbox-src="images/pem/women-health-leaders.webp" data-lightbox-caption="Health Support &amp; Women Development — Pastor Emmanuel Mefful with community leaders at the screening outreach">
+          <img
+            src="images/pem/women-health-leaders.webp"
+            srcset="images/pem/women-health-leaders-600.webp 600w, images/pem/women-health-leaders.webp 1200w"
+            sizes="(min-width: 768px) 25vw, 50vw"
+            alt="Pastor Emmanuel Mefful with women leaders at PEM Foundation health screening outreach"
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="g-overlay" aria-hidden="true"><span class="g-caption">Women &amp; Health Outreach</span></div>
+        </button>
+
+        <button type="button" class="g-item" data-gallery-group="pem" data-lightbox-src="images/pem/optimize-conference-keynote.webp" data-lightbox-caption="Youth Empowerment &amp; Enterprise — Pastor Emmanuel Mefful speaking at Optimize Conference">
+          <img
+            src="images/pem/optimize-conference-keynote.webp"
+            srcset="images/pem/optimize-conference-keynote-600.webp 600w, images/pem/optimize-conference-keynote.webp 1080w"
+            sizes="(min-width: 768px) 25vw, 50vw"
+            alt="Pastor Emmanuel Mefful delivering a keynote at Optimize Conference"
+            width="1080"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="g-overlay" aria-hidden="true"><span class="g-caption">Optimize Conference Keynote</span></div>
+        </button>
+
+        <button type="button" class="g-item" data-gallery-group="pem" data-lightbox-src="images/pem/youth-career-seminar.webp" data-lightbox-caption="Youth Empowerment — Equipping students and young professionals with career and job skills">
+          <img
+            src="images/pem/youth-career-seminar.webp"
+            srcset="images/pem/youth-career-seminar-600.webp 600w, images/pem/youth-career-seminar.webp 900w"
+            sizes="(min-width: 768px) 25vw, 50vw"
+            alt="Pastor Emmanuel Mefful addressing youth at a career and skills training seminar"
+            width="900"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="g-overlay" aria-hidden="true"><span class="g-caption">Youth Skills &amp; Career Seminar</span></div>
+        </button>
+
+        <button type="button" class="g-item" data-gallery-group="pem" data-lightbox-src="images/pem/community-women-outreach.webp" data-lightbox-caption="Community Women's Outreach — Supporting women and families during PEM Foundation health awareness drive">
+          <img
+            src="images/pem/community-women-outreach.webp"
+            srcset="images/pem/community-women-outreach-600.webp 600w, images/pem/community-women-outreach.webp 900w"
+            sizes="(min-width: 768px) 25vw, 50vw"
+            alt="Pastor Emmanuel Mefful and women gathered for PEM Foundation community outreach"
+            width="900"
+            height="675"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="g-overlay" aria-hidden="true"><span class="g-caption">Community Women's Outreach</span></div>
+        </button>
+
+        <button type="button" class="g-item" data-gallery-group="pem" data-lightbox-src="images/pem/youth-mentorship-session.webp" data-lightbox-caption="Youth Mentorship &amp; Leadership — Interactive training session with emerging leaders">
+          <img
+            src="images/pem/youth-mentorship-session.webp"
+            srcset="images/pem/youth-mentorship-session-600.webp 600w, images/pem/youth-mentorship-session.webp 1080w"
+            sizes="(min-width: 768px) 25vw, 50vw"
+            alt="Pastor Emmanuel Mefful mentoring youth at an empowerment conference"
+            width="1080"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="g-overlay" aria-hidden="true"><span class="g-caption">Youth Mentorship Session</span></div>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
 <!-- ═══ GALLERY ═══════════════════════════════════════════════ -->
 <section id="gallery" aria-labelledby="gallery-heading">
   <div class="section-wrap">
@@ -2494,9 +2821,10 @@
       <p class="section-label reveal">Gallery</p>
       <h2 class="section-title reveal d1" id="gallery-heading">Moments of<br/><span class="gold">Impact &amp; Purpose</span></h2>
       <p class="reveal d2" style="font-family:'Inter',sans-serif;font-size:var(--text-lg);color:var(--muted);line-height:1.7;max-width:560px;">A living archive of Chief Mefful's ministry, business, community, and political work. Updated regularly.</p>
+      <a class="calling-link reveal d2" href="#foundation-gallery" style="margin-top:0.5rem;">See PEM Foundation Gallery <span aria-hidden="true">→</span></a>
     </div>
 
-    <div class="gallery-grid reveal d2">
+    <div class="gallery-grid reveal d2" data-gallery-group="main">
       <button type="button" class="g-item span-col span-row" data-lightbox-src="images/portrait-campaign.webp" data-lightbox-caption="Chief Emmanuel Mefful speaking on his Ashaiman Constituency development vision">
         <img src="images/portrait-campaign.webp" alt="Chief Emmanuel Mefful engaging on the Ashaiman constituency campaign" width="1080" height="1261" loading="lazy" />
         <div class="g-overlay" aria-hidden="true"><span class="g-caption">Ashaiman Constituency Vision</span></div>
@@ -2669,81 +2997,6 @@
 </section>
 
 
-<!-- ═══ PHILANTHROPY ══════════════════════════════════════════ -->
-<section id="philanthropy" aria-labelledby="philanthropy-heading">
-  <div class="section-wrap">
-    <div class="philanthropy-layout">
-
-      <div>
-        <p class="section-label reveal">Giving Back</p>
-        <h2 class="section-title reveal d1" id="philanthropy-heading">Beyond Business.<br/><span class="gold">Transforming Lives.</span></h2>
-        <p class="philanthropy-body reveal d2">Chief Mefful's wealth is measured not only in what he has built, but in what he has given. His philanthropic work reaches across communities — feeding families, equipping the next generation, providing healthcare, and lifting those who have been left behind.</p>
-        <div class="impact-numbers reveal d3">
-          <div>
-            <p class="impact-num">5</p>
-            <p class="impact-label">Philanthropic Pillars</p>
-          </div>
-          <div>
-            <p class="impact-num">2</p>
-            <p class="impact-label">Church Branches</p>
-          </div>
-          <div>
-            <p class="impact-num">1</p>
-            <p class="impact-label">Medical Center</p>
-          </div>
-          <div>
-            <p class="impact-num">2+</p>
-            <p class="impact-label">Annual Community Festivals</p>
-          </div>
-        </div>
-        <div class="btn-row reveal d4">
-          <a class="btn-outline" href="#contact" data-enquiry-topic="Philanthropy / Community Partnership">Partner with Us</a>
-        </div>
-      </div>
-
-      <div class="initiative-list reveal d2">
-        <div class="initiative">
-          <svg class="initiative-icon" aria-hidden="true"><use href="#ico-gradcap"/></svg>
-          <div>
-            <p class="initiative-title">Youth Empowerment</p>
-            <p class="initiative-desc">Scholarships, mentorship, and skills training for young Ghanaians through HotJobs Africa and The Rohi School community outreach.</p>
-          </div>
-        </div>
-        <div class="initiative">
-          <svg class="initiative-icon" aria-hidden="true"><use href="#ico-wheat"/></svg>
-          <div>
-            <p class="initiative-title">Community Feeding</p>
-            <p class="initiative-desc">Regular food distribution and community feeding programmes, reaching vulnerable families in Ashaiman and surrounding communities.</p>
-          </div>
-        </div>
-        <div class="initiative">
-          <svg class="initiative-icon" aria-hidden="true"><use href="#ico-medcross"/></svg>
-          <div>
-            <p class="initiative-title">Health Outreach</p>
-            <p class="initiative-desc">Free medical screenings and health education, complemented by the Hebrew Medical Center's service to residents of Ashaiman.</p>
-          </div>
-        </div>
-        <div class="initiative">
-          <svg class="initiative-icon" aria-hidden="true"><use href="#ico-home"/></svg>
-          <div>
-            <p class="initiative-title">Community Development</p>
-            <p class="initiative-desc">Infrastructure, sanitation, and community projects in collaboration with local authorities across Greater Accra.</p>
-          </div>
-        </div>
-        <div class="initiative">
-          <svg class="initiative-icon" aria-hidden="true"><use href="#ico-trophy"/></svg>
-          <div>
-            <p class="initiative-title">HOT Festival</p>
-            <p class="initiative-desc">HotJobs Africa's annual community festival — sports, gaming, and entertainment for the people. The 2025 edition was held at Family World Park, Tema Community 22.</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
 <!-- ═══ PRESS STRIP ═══════════════════════════════════════════ -->
 <section id="press" aria-label="Press coverage">
   <p class="press-label">As Featured In</p>
@@ -2766,7 +3019,7 @@
       <div>
         <p class="section-label reveal">Get in Touch</p>
         <h2 class="section-title reveal d1" id="contact-heading">Connect with<br/><span class="gold">Chief Mefful</span></h2>
-        <p class="contact-body reveal d2">Whether you are a business partner, a minister seeking to join the network, a constituent with a concern, or a journalist with an enquiry — we would love to hear from you.</p>
+        <p class="contact-body reveal d2">All enquiries — including Pastor Emmanuel Mefful Foundation (PEM Foundation), Ashaiman Campaign, ministry, business partnerships, and media — are directed through our central office line on <strong>055 636 6508</strong> or the form below.</p>
 
         <div class="contact-detail reveal d2">
           <div class="contact-detail-icon">
@@ -2782,8 +3035,9 @@
             <svg width="16" height="16" aria-hidden="true"><use href="#ico-phone"/></svg>
           </div>
           <div>
-            <p class="contact-detail-label">Phone &amp; WhatsApp</p>
-            <p class="contact-detail-value"><a href="tel:+233204336002">+233 (0) 20 433 6002</a> &nbsp;·&nbsp; <a href="https://wa.me/233204336002" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+            <p class="contact-detail-label">All Enquiries — Phone &amp; WhatsApp</p>
+            <p class="contact-detail-value"><a href="tel:+233556366508">055 636 6508</a> (+233 55 636 6508) &nbsp;·&nbsp; <a href="https://wa.me/233556366508?text=Hello%20Chief%20Mefful%27s%20Office%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+            <p class="contact-detail-note">Direct line for PEM Foundation, Ashaiman Campaign, Ministry, Business &amp; General Enquiries.</p>
           </div>
         </div>
         <div class="contact-detail reveal d3">
@@ -2842,6 +3096,7 @@
                 <option>The Rohi Church — Plan a Visit</option>
                 <option>International Ministers Network</option>
                 <option>Ashaiman Constituency / Political</option>
+                <option>PEM Foundation — Partnership &amp; Support</option>
                 <option>Book an Appointment with Chief Mefful</option>
                 <option>HotJobs Africa</option>
                 <option>Mint Microfinance</option>
@@ -2851,7 +3106,6 @@
                 <option>Mint Properties</option>
                 <option>Hebrew Medical Center</option>
                 <option>Books &amp; Publications</option>
-                <option>Philanthropy / Community Partnership</option>
                 <option>Media / Press</option>
                 <option>Other</option>
               </select>
@@ -2983,10 +3237,19 @@
 <!-- ═══ GALLERY LIGHTBOX MODAL ════════════════════════════════ -->
 <dialog id="gallery-lightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
   <div class="lightbox-bar">
-    <p id="lightbox-caption" class="lightbox-caption"></p>
+    <div class="lightbox-meta">
+      <span id="lightbox-counter" class="lightbox-counter"></span>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
     <button type="button" class="modal-close-btn" id="close-lightbox-btn" aria-label="Close photo preview">×</button>
   </div>
-  <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+  <div class="lightbox-stage">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+  </div>
+  <div class="lightbox-controls">
+    <button type="button" class="lightbox-nav-btn" id="lightbox-prev-btn" aria-label="Previous photo">← Previous</button>
+    <button type="button" class="lightbox-nav-btn" id="lightbox-next-btn" aria-label="Next photo">Next →</button>
+  </div>
 </dialog>
 
 <!-- ═══ FOOTER ════════════════════════════════════════════════ -->
@@ -2997,8 +3260,9 @@
     <li><a href="#ministry">Ministry</a></li>
     <li><a href="#politics">Politics</a></li>
     <li><a href="#business">Business</a></li>
-    <li><a href="#books">Books</a></li>
+    <li><a href="#foundation">Foundation</a></li>
     <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#books">Books</a></li>
     <li><a href="#media">Media</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -3007,7 +3271,7 @@
 
 
 <!-- ═══ WHATSAPP FLOAT ════════════════════════════════════════ -->
-<a class="wa-float" href="https://wa.me/233204336002?text=Hello%20Chief%20Mefful%27s%20Office%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat with Chief Mefful's office on WhatsApp (+233 20 433 6002)">
+<a class="wa-float" href="https://wa.me/233556366508?text=Hello%20Chief%20Mefful%27s%20Office%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp for all enquiries including PEM Foundation and campaign (055 636 6508)">
   <svg width="26" height="26" aria-hidden="true"><use href="#ico-whatsapp"/></svg>
 </a>
 
@@ -3081,24 +3345,58 @@
   manifestoCloseFooter?.addEventListener('click', () => manifestoDialog.close());
   manifestoSupportLink?.addEventListener('click', () => manifestoDialog.close());
 
-  /* ── Gallery lightbox modal ── */
+  /* ── Gallery lightbox modal (group-scoped Prev/Next) ── */
   const lightboxDialog = document.getElementById('gallery-lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxCounter = document.getElementById('lightbox-counter');
   const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+  const prevLightboxBtn = document.getElementById('lightbox-prev-btn');
+  const nextLightboxBtn = document.getElementById('lightbox-next-btn');
+
+  let activeGalleryItems = [];
+  let activeGalleryIndex = 0;
+
+  const renderLightboxItem = (index) => {
+    if (!activeGalleryItems.length || !lightboxImg || !lightboxCaption) return;
+    activeGalleryIndex = (index + activeGalleryItems.length) % activeGalleryItems.length;
+    const item = activeGalleryItems[activeGalleryIndex];
+    const src = item.getAttribute('data-lightbox-src') || '';
+    const caption = item.getAttribute('data-lightbox-caption') || '';
+    lightboxImg.src = src;
+    lightboxImg.alt = caption;
+    lightboxCaption.textContent = caption;
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${activeGalleryIndex + 1} / ${activeGalleryItems.length}`;
+    }
+  };
 
   document.querySelectorAll('.g-item[data-lightbox-src]').forEach((item) => {
     item.addEventListener('click', () => {
-      if (!lightboxDialog || !lightboxImg || !lightboxCaption) return;
-      const src = item.getAttribute('data-lightbox-src');
-      const caption = item.getAttribute('data-lightbox-caption') || '';
-      lightboxImg.src = src;
-      lightboxImg.alt = caption;
-      lightboxCaption.textContent = caption;
+      if (!lightboxDialog) return;
+      const group = item.getAttribute('data-gallery-group') || item.closest('[data-gallery-group]')?.getAttribute('data-gallery-group') || 'default';
+      activeGalleryItems = [...document.querySelectorAll('.g-item[data-lightbox-src]')].filter((el) => {
+        const elGroup = el.getAttribute('data-gallery-group') || el.closest('[data-gallery-group]')?.getAttribute('data-gallery-group') || 'default';
+        return elGroup === group;
+      });
+      const idx = activeGalleryItems.indexOf(item);
+      renderLightboxItem(idx >= 0 ? idx : 0);
       lightboxDialog.showModal();
     });
   });
+
+  prevLightboxBtn?.addEventListener('click', () => renderLightboxItem(activeGalleryIndex - 1));
+  nextLightboxBtn?.addEventListener('click', () => renderLightboxItem(activeGalleryIndex + 1));
   closeLightboxBtn?.addEventListener('click', () => lightboxDialog?.close());
+  lightboxDialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      renderLightboxItem(activeGalleryIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      renderLightboxItem(activeGalleryIndex + 1);
+    }
+  });
 
   /* ── Pre-select enquiry topic from contextual CTAs ── */
   const enquirySelect = document.getElementById('enquiry');
@@ -3336,7 +3634,7 @@
       const subject = `[Chief Mefful Website] ${topic} — ${name}`;
       const plainBody = `Name: ${name}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nEnquiry: ${topic}`;
       const mailtoHref = `mailto:info@pastoremmanuelmefful.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
-      const waHref = `https://wa.me/233204336002?text=${encodeURIComponent(`Hello Chief Mefful's Office,\n\n${plainBody}`)}`;
+      const waHref = `https://wa.me/233556366508?text=${encodeURIComponent(`Hello Chief Mefful's Office,\n\n${plainBody}`)}`;
 
       const submitBtn = contactForm.querySelector('button[type="submit"]');
       const originalLabel = submitBtn?.textContent?.trim() || 'Submit Enquiry';
@@ -3383,7 +3681,7 @@
       if (delivered) {
         strong.textContent = `Thank you, ${name}. `;
         const t1 = document.createTextNode('Your enquiry has been received by Chief Mefful\'s office. For urgent matters, you can also ');
-        const t2 = document.createTextNode(' or call +233 (0) 20 433 6002.');
+        const t2 = document.createTextNode(' or call 055 636 6508 (+233 55 636 6508).');
         formStatus.append(strong, t1, waLink, t2);
       } else {
         strong.textContent = `Thank you, ${name}. `;
