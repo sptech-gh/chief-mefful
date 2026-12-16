@@ -1,7 +1,7 @@
 # Raw source media & local editor files excluded from Vercel deployment
-donations/
-PEM/
-.claude/
+/donations/
+/PEM/
+/.claude/
 *.docx
 images/Pastor Emmanuel Mefful Foundation.jpeg
 hebrew medical center.webp
